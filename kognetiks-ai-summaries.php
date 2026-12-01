@@ -8,7 +8,6 @@
  * Author URI:  https://www.kognetiks.com
  * Text Domain: kognetiks-ai-summaries
  * Domain Path: /languages
- * Network:     true
  * Requires at least: 6.2
  * Requires PHP: 8.0
  * License:     GPLv3 or later
