@@ -3,7 +3,7 @@ Contributors: Kognetiks
 Tags: AI, Excerpts, Search, SEO, AEO
 Donate link: https://kognetiks.com/wordpress-plugins/donate/
 Requires at least: 6.2
-Tested up to: 7.1.4
+Tested up to: 7.2
 Requires PHP: 8.0
 Stable tag: 1.0.7
 License: GPLv3 or later
@@ -72,7 +72,7 @@ This plugin relies on external AI services for generating summaries of your page
 
 5. In most cases you should not need to change the `Advanced Settings` defaults.
 
-6. You can check that everything is working as expected by clicking on the `Diagnostics` tabs.  Once the page has loaded, the `API STATUS` will reflect `Success: Connection to the OpenAI API was successful!`.  If there is a problem with the API service or your account, a more detail error message will be presented.
+6. You can check that everything is working as expected by clicking on the `Diagnostics` tabs.  Once the page has loaded, the `API STATUS` will reflect `Success: Connection to the OpenAI API was successful!`.  If there is a problem with the API service or your account, a more detailed error message will be presented.
 
 7. Now that you have configured the plugin, return to the `General` tab, and `Turn AI Summaries On/Off` by selecting `On`.  Then choose the `AI Summaries Length (Words)` from the pulldown (the default is a brief summary of only 55 words).  Remember to click the `Save Settings` button at the bottom of the page.
 
@@ -140,7 +140,7 @@ WordPress, OpenAI, ChatGPT, NVIDIA, NIM, Anthropic, Claude, DeepSeek, Mistral, A
 
 == Changelog ==
 
-= 1.0.7 - Release TBD =
+= 1.0.7 - Release 2026-12-11 =
 
 * **Bug Fixes**: Resolved minor issues and bugs identified after release of version 1.0.6.
 
@@ -187,6 +187,11 @@ WordPress, OpenAI, ChatGPT, NVIDIA, NIM, Anthropic, Claude, DeepSeek, Mistral, A
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.7 =
+
+* **API Key Security**: Saved API keys are no longer shown in the settings page. Leave the key field blank to keep your saved key, enter a new key to replace it, or tick "Remove the saved key" to delete it.
+* **Bug Fixes**: Resolved minor issues and bugs identified after release of version 1.0.6.
 
 = 1.0.6 =
 

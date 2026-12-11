@@ -43,13 +43,7 @@ function kognetiks_ai_summaries_openai_api_key_callback($args) {
     // DIAG - Diagnostics
     // kognetiks_ai_summaries_back_trace( 'NOTICE', 'kognetiks_ai_summaries_openai_api_key_callback');
 
-    $api_key = esc_attr(get_option('kognetiks_ai_summaries_openai_api_key'));
-    // Decrypt the API key - Ver 2.2.6
-    $api_key = kognetiks_ai_summaries_decrypt_api_key($api_key);
-
-    ?>
-    <input type="password" id="kognetiks_ai_summaries_openai_api_key" name="kognetiks_ai_summaries_openai_api_key" value="<?php echo esc_attr( $api_key ); ?>" class="regular-text"  autocomplete="off">
-    <?php
+    kognetiks_ai_summaries_render_api_key_field( 'kognetiks_ai_summaries_openai_api_key' );
 
 }
 
@@ -239,7 +233,7 @@ function kognetiks_ai_summaries_openai_settings_init() {
         'kognetiks_ai_summaries_openai_api_key',
         array(
             'type'              => 'string',
-            'sanitize_callback' => 'kognetiks_ai_summaries_sanitize_api_key',
+            'sanitize_callback' => kognetiks_ai_summaries_api_key_sanitizer( 'kognetiks_ai_summaries_openai_api_key' ),
         )
     );
 

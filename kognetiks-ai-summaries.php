@@ -26,7 +26,7 @@
  * along with Kognetiks AI Summaries. If not, see https://www.gnu.org/licenses/gpl-3.0.html.
  * 
  * @package kognetiks-ai-summaries
- * @version 1.0.6
+ * @version 1.0.7
  * @author Kognetiks.com
  */
 
