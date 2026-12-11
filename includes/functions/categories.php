@@ -18,7 +18,7 @@ function kognetiks_ai_summaries_get_categories($post_id) {
 
     // DIAG - Diagnostics
     // kognetiks_ai_summaries_back_trace( 'NOTICE', 'kognetiks_ai_summaries_get_categories');
-    // kognetiks_ai_summaries_back_trace( 'NOTICE', 'Getting cetegories for post ID: ' . $post_id );
+    // kognetiks_ai_summaries_back_trace( 'NOTICE', 'Getting categories for post ID: ' . $post_id );
 
     // Get the categories
     $categories = get_the_category($post_id);
@@ -156,7 +156,7 @@ function kognetiks_ai_summaries_remove_categories($post_id) {
 
     // DIAG - Diagnostics
     // kognetiks_ai_summaries_back_trace( 'NOTICE', 'kognetiks_ai_summaries_remove_categories');
-    // kognetiks_ai_summaries_back_trace( 'NOTICE', 'Getting cetegories for post ID: ' . $post_id );
+    // kognetiks_ai_summaries_back_trace( 'NOTICE', 'Getting categories for post ID: ' . $post_id );
 
     // Remove the categories from the post
     wp_remove_object_terms($post_id, 'category', 'category');

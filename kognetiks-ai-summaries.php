@@ -3,12 +3,11 @@
  * Plugin Name: Kognetiks AI Summaries
  * Plugin URI:  https://github.com/kognetiks/kognetiks-ai-summaries
  * Description: This simple plugin adds AI-powered summaries of posts and page excerpts.
- * Version:     1.0.6
+ * Version:     1.0.7
  * Author:      Kognetiks.com
  * Author URI:  https://www.kognetiks.com
  * Text Domain: kognetiks-ai-summaries
  * Domain Path: /languages
- * Network:     true
  * Requires at least: 6.2
  * Requires PHP: 8.0
  * License:     GPLv3 or later
@@ -27,7 +26,7 @@
  * along with Kognetiks AI Summaries. If not, see https://www.gnu.org/licenses/gpl-3.0.html.
  * 
  * @package kognetiks-ai-summaries
- * @version 1.0.6
+ * @version 1.0.7
  * @author Kognetiks.com
  */
 
@@ -40,7 +39,7 @@ $kognetiks_ai_summaries_plugin_name = 'kognetiks-ai-summaries';
 
 // Globals for plugin version
 global $kognetiks_ai_summaries_plugin_version;
-$kognetiks_ai_summaries_plugin_version = '1.0.6';
+$kognetiks_ai_summaries_plugin_version = '1.0.7';
 
 // DB schema version for upgrade routine (bump when table/index/column changes)
 if ( ! defined( 'KOGNETIKS_AI_SUMMARIES_DB_VERSION' ) ) {
@@ -587,7 +586,7 @@ function kognetiks_ai_summaries_generate_ai_summary( $pid, $force_generation = f
 
         case 'NVIDIA':
 
-            $model = esc_attr(get_option('kognetiks_ai_summaries_nvidia_model_choice', 'nvidia/llama-3.1-nemotron-51b-instruct'));
+            $model = esc_attr(get_option('kognetiks_ai_summaries_nvidia_model_choice', 'nvidia/nemotron-3.5-lightning-30b-a3b'));
             break;
 
         case 'Anthropic':

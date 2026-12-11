@@ -38,7 +38,7 @@ function kognetiks_ai_summaries_mistral_api_call($api_key, $message) {
     $model = esc_attr(get_option('kognetiks_ai_summaries_mistral_model_choice', 'mistral-small-latest'));
  
     // Max tokens
-    $max_tokens = intval(esc_attr(get_option('kognetiks_ai_summaries_mistral_max_tokens_setting', '1024')));
+    $max_tokens = intval(esc_attr(get_option('kognetiks_ai_summaries_mistral_max_tokens', '2000')));
 
     // Conversation Context - Ver 1.6.1
     $context = sanitize_text_field(esc_attr(get_option('kognetiks_ai_summaries_mistral_conversation_context', 'You are a versatile, friendly, and helpful assistant designed to support me in a variety of tasks that responds in Markdown.')));
@@ -90,7 +90,7 @@ function kognetiks_ai_summaries_mistral_api_call($api_key, $message) {
     if (is_wp_error($response)) {
     
         // DIAG - Diagnostics
-        prod_trace('ERROR', 'Error: ' . $response->get_error_message());
+        kognetiks_ai_summaries_prod_trace('ERROR', 'Error: ' . $response->get_error_message());
         return 'An API error occurred.';
     
     }
@@ -109,7 +109,7 @@ function kognetiks_ai_summaries_mistral_api_call($api_key, $message) {
         $error_message = $response_body->error->message ?? 'No additional information.';
     
         // DIAG - Diagnostics
-        prod_trace('ERROR', 'Error: Type: ' . $error_type . ' Message: ' . $error_message);
+        kognetiks_ai_summaries_prod_trace('ERROR', 'Error: Type: ' . $error_type . ' Message: ' . $error_message);
         return isset($errorResponses['api_error']) ? $errorResponses['api_error'] : 'An error occurred.';
     
     }

@@ -128,6 +128,12 @@ function kognetiks_ai_summaries_decrypt_api_key($data, $option_name = null) {
 
     // Fix the JSON before decrypting.
     $data = html_entity_decode($data);
+
+    // A blank key stays blank. Encrypting it would look like a newly saved key.
+    if ( '' === trim( $data ) ) {
+        return '';
+    }
+
     // kognetiks_ai_summaries_back_trace( 'WARNING', 'kognetiks_ai_summaries - keyguard.php: kognetiks_ai_summaries_decrypt_api_key() - $data: ' . print_r($data, true));
     
     // Attempt to decode the data as JSON.
@@ -167,8 +173,9 @@ function kognetiks_ai_summaries_decrypt_api_key($data, $option_name = null) {
                 $option_name = null;
         }
         
-        // If an option name is provided, encrypt the plain text and update the DB.
-        if (!empty($option_name)) {
+        // Encrypt the plain text and update the DB, but only if it is this option's own value,
+        // so that a key belonging to another platform cannot overwrite it.
+        if (!empty($option_name) && html_entity_decode((string) get_option($option_name, '')) === $data) {
             $encrypted_value = kognetiks_ai_summaries_encrypt_api_key($data);
             update_option($option_name, $encrypted_value);
             // // kognetiks_ai_summaries_back_trace( 'WARNING', 'kognetiks_ai_summaries - keyguard.php: Updated option ' . $option_name . ' with encrypted value.');
@@ -355,5 +362,63 @@ function kognetiks_ai_summaries_sanitize_api_key($input) {
         return $encrypted_key;
     }
     return $input;
+
+}
+
+/**
+ * Returns a sanitize callback for a stored API key option.
+ *
+ * A blank submission keeps the stored key, because the field is never
+ * pre-filled. Ticking the "remove" checkbox clears the key, unless a new key
+ * was entered, in which case the new key is saved. options.php verifies
+ * the settings nonce before sanitize callbacks run.
+ *
+ * @param string $option_name The API key option name.
+ * @return callable
+ */
+function kognetiks_ai_summaries_api_key_sanitizer( $option_name ) {
+    return static function ( $input ) use ( $option_name ) {
+        $input = is_string( $input ) ? trim( $input ) : '';
+        if ( '' === $input ) {
+            $clear_field = $option_name . '_clear';
+            if ( isset( $_POST[ $clear_field ] ) && '1' === sanitize_text_field( wp_unslash( $_POST[ $clear_field ] ) ) ) {
+                return '';
+            }
+            return get_option( $option_name, '' );
+        }
+        return kognetiks_ai_summaries_sanitize_api_key( $input );
+    };
+}
+
+/**
+ * Renders a write-only API key input. The stored key is never sent to the browser.
+ *
+ * @param string $option_name The API key option name.
+ */
+function kognetiks_ai_summaries_render_api_key_field( $option_name ) {
+
+    $stored  = get_option( $option_name, '' );
+    $plain   = $stored ? kognetiks_ai_summaries_decrypt_api_key( $stored ) : '';
+    $has_key = '' !== $plain;
+
+    if ( false === $plain ) {
+        // A stored key that cannot be decrypted can still be replaced or removed.
+        $placeholder = __( 'The saved key cannot be read. Enter a new key to replace it.', 'kognetiks-ai-summaries' );
+    } elseif ( $has_key && strlen( $plain ) < 12 ) {
+        // Too short to show part of it safely.
+        $placeholder = __( 'Saved. Enter a new key to replace it.', 'kognetiks-ai-summaries' );
+    } elseif ( $has_key ) {
+        /* translators: %s: last four characters of the saved API key. */
+        $placeholder = sprintf( __( 'Saved (ends in %s). Enter a new key to replace it.', 'kognetiks-ai-summaries' ), substr( $plain, -4 ) );
+    } else {
+        $placeholder = __( 'Paste your API key', 'kognetiks-ai-summaries' );
+    }
+
+    ?>
+    <input type="password" id="<?php echo esc_attr( $option_name ); ?>" name="<?php echo esc_attr( $option_name ); ?>" value="" placeholder="<?php echo esc_attr( $placeholder ); ?>" class="regular-text" autocomplete="new-password">
+    <?php if ( $has_key ) : ?>
+    <p class="description"><label><input type="checkbox" name="<?php echo esc_attr( $option_name . '_clear' ); ?>" value="1"> <?php esc_html_e( 'Remove the saved key', 'kognetiks-ai-summaries' ); ?></label></p>
+    <?php endif; ?>
+    <?php
 
 }

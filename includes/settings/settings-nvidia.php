@@ -43,13 +43,7 @@ function kognetiks_ai_summaries_nvidia_api_key_callback($args) {
     // DIAG - Diagnostics
     // kognetiks_ai_summaries_back_trace( 'NOTICE', 'kognetiks_ai_summaries_nvidia_api_key_callback');
 
-    $api_key = esc_attr(get_option('kognetiks_ai_summaries_nvidia_api_key'));
-    // Decrypt the API key - Ver 2.2.6
-    $api_key = kognetiks_ai_summaries_decrypt_api_key($api_key);
-
-    ?>
-    <input type="password" id="kognetiks_ai_summaries_nvidia_api_key" name="kognetiks_ai_summaries_nvidia_api_key" value="<?php echo esc_attr( $api_key ); ?>" class="regular-text"  autocomplete="off">
-    <?php
+    kognetiks_ai_summaries_render_api_key_field( 'kognetiks_ai_summaries_nvidia_api_key' );
 
 }
 
@@ -93,8 +87,8 @@ function kognetiks_ai_summaries_nvidia_model_choice_callback($args) {
     // DIAG - Diagnostics
     // kognetiks_ai_summaries_back_trace( 'NOTICE', 'kognetiks_ai_summaries_nvidia_model_choice_callback');
   
-    // Get the saved kognetiks_ai_summaries_nvidia_model_choice value or default to "nvidia/llama-3.1-nemotron-51b-instruct"
-    $model_choice = esc_attr(get_option('kognetiks_ai_summaries_nvidia_model_choice', 'nvidia/llama-3.1-nemotron-51b-instruct'));
+    // Get the saved kognetiks_ai_summaries_nvidia_model_choice value or default to "nvidia/nemotron-3.5-lightning-30b-a3b"
+    $model_choice = esc_attr(get_option('kognetiks_ai_summaries_nvidia_model_choice', 'nvidia/nemotron-3.5-lightning-30b-a3b'));
 
     // Fetch models from the API
     $models = kognetiks_ai_summaries_nvidia_get_models();
@@ -110,10 +104,10 @@ function kognetiks_ai_summaries_nvidia_model_choice_callback($args) {
     // Check for errors
     if (is_string($models) && strpos($models, 'Error:') === 0) {
         // If there's an error, display the hardcoded list
-        $model_choice = esc_attr(get_option('kognetiks_ai_summaries_nvidia_model_choice', 'nvidia/llama-3.1-nemotron-51b-instruct'));
+        $model_choice = esc_attr(get_option('kognetiks_ai_summaries_nvidia_model_choice', 'nvidia/nemotron-3.5-lightning-30b-a3b'));
         ?>
         <select id="kognetiks_ai_summaries_nvidia_model_choice" name="kognetiks_ai_summaries_nvidia_model_choice">
-            <option value="<?php echo esc_attr( 'nvidia/llama-3.1-nemotron-51b-instruct' ); ?>" <?php selected( $model_choice, 'nvidia/llama-3.1-nemotron-51b-instruct' ); ?>><?php echo esc_html( 'nvidia/llama-3.1-nemotron-51b-instruct' ); ?></option>
+            <option value="<?php echo esc_attr( 'nvidia/nemotron-3.5-lightning-30b-a3b' ); ?>" <?php selected( $model_choice, 'nvidia/nemotron-3.5-lightning-30b-a3b' ); ?>><?php echo esc_html( 'nvidia/nemotron-3.5-lightning-30b-a3b' ); ?></option>
         </select>
         <?php
     } else {
@@ -148,14 +142,14 @@ function kognetiks_ai_summaries_nvidia_max_tokens_callback($args) {
     // DIAG - Diagnostics
     // kognetiks_ai_summaries_back_trace( 'NOTICE', 'kognetiks_ai_summaries_nvidia_max_tokens_callback');
 
-    // Get the saved kognetiks_ai_summaries_openai_max_tokens_setting or default to 500
-    $max_tokens = esc_attr(get_option('kognetiks_ai_summaries_nvidia_max_tokens', '500'));
+    // Get the saved kognetiks_ai_summaries_openai_max_tokens_setting or default to 2000
+    $max_tokens = esc_attr(get_option('kognetiks_ai_summaries_nvidia_max_tokens', '2000'));
 
-    // Allow for a range of tokens between 100 and 4000 in 100-step increments
+    // Allow for a range of tokens between 100 and 20000 in 100-step increments
     ?>
     <select id="kognetiks_ai_summaries_nvidia_max_tokens" name="kognetiks_ai_summaries_nvidia_max_tokens">
         <?php
-        for ($i=100; $i<=4000; $i+=100) {
+        for ($i=100; $i<=20000; $i+=100) {
             echo '<option value="' . esc_attr($i) . '" ' . selected($max_tokens, (string)$i, false) . '>' . esc_html($i) . '</option>';
         }
         ?>
@@ -238,7 +232,7 @@ function kognetiks_ai_summaries_nvidia_settings_init() {
         'kognetiks_ai_summaries_nvidia_api_key',
         array(
             'type'              => 'string',
-            'sanitize_callback' => 'kognetiks_ai_summaries_sanitize_api_key',
+            'sanitize_callback' => kognetiks_ai_summaries_api_key_sanitizer( 'kognetiks_ai_summaries_nvidia_api_key' ),
         )
     );
 

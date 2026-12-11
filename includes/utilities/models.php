@@ -104,7 +104,7 @@ function kognetiks_ai_summaries_nvidia_get_models() {
     // Default model list
     $default_model_list = array(
         array(
-            'id' => 'nvidia/llama-3.1-nemotron-51b-instruct',
+            'id' => 'nvidia/nemotron-3.5-lightning-30b-a3b',
             'object' => 'model',
             'created' => 735790403,
             'owned_by' => 'nvidia',
