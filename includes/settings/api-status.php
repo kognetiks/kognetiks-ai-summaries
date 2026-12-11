@@ -14,6 +14,28 @@ if ( ! defined( 'WPINC' ) ) {
     die();
 }
 
+// True when an api-call reply is an error rather than a real model response.
+// Covers 'ERROR', 'Error: ...', 'An error occurred.', 'An API error occurred.', and 'No valid response'.
+function kognetiks_ai_summaries_api_status_is_error( $reply ) {
+
+    if ( ! is_string( $reply ) ) {
+        return true;
+    }
+
+    $reply = trim( $reply );
+
+    if ( '' === $reply || 'ERROR' === $reply ) {
+        return true;
+    }
+
+    if ( 0 === strpos( $reply, 'Error:' ) || false !== stripos( $reply, 'error occurred' ) ) {
+        return true;
+    }
+
+    return ( 0 === strpos( $reply, 'No valid response' ) );
+
+}
+
 // Test API for status and errors
 function kognetiks_ai_summaries_test_api_status() {
 
@@ -46,7 +68,7 @@ function kognetiks_ai_summaries_test_api_status() {
 
             // Check for API-specific errors
             // if $updated_status starts with "Error" then it is an error
-            if (strpos($updated_status, 'An error occurred.') === 0) {
+            if (kognetiks_ai_summaries_api_status_is_error($updated_status)) {
 
                 $updated_status = 'Error: Unexpected response format from the ' . $kognetiks_ai_summaries_ai_platform_choice . ' API. Please check Settings for a valid API key or your ' . $kognetiks_ai_summaries_ai_platform_choice . ' account for additional information.';
 
@@ -80,7 +102,7 @@ function kognetiks_ai_summaries_test_api_status() {
 
             // Check for API-specific errors
             // if $updated_status starts with "Error" then it is an error
-            if (strpos($updated_status, 'An error occurred.') === 0) {
+            if (kognetiks_ai_summaries_api_status_is_error($updated_status)) {
 
                 $updated_status = 'Error: Unexpected response format from the ' . $kognetiks_ai_summaries_ai_platform_choice . ' API. Please check Settings for a valid API key or your ' . $kognetiks_ai_summaries_ai_platform_choice . ' account for additional information.';
 
@@ -115,7 +137,7 @@ function kognetiks_ai_summaries_test_api_status() {
 
             // Check for API-specific errors
             // if $updated_status start  with "Error" then it is an error
-            if (strpos($updated_status, 'An error occurred.') === 0) {
+            if (kognetiks_ai_summaries_api_status_is_error($updated_status)) {
 
                 $updated_status = 'Error: Unexpected response format from the ' . $kognetiks_ai_summaries_ai_platform_choice . ' API. Please check Settings for a valid API key or your ' . $kognetiks_ai_summaries_ai_platform_choice . ' account for additional information.';
 
@@ -151,7 +173,7 @@ function kognetiks_ai_summaries_test_api_status() {
             // Check for API-specific errors
             // if $updated_status start  with "Error" then it is an error
 
-            if (strpos($updated_status, 'An error occurred.') === 0) {
+            if (kognetiks_ai_summaries_api_status_is_error($updated_status)) {
 
                 $updated_status = 'Error: Unexpected response format from the ' . $kognetiks_ai_summaries_ai_platform_choice . ' API. Please check Settings for a valid API key or your ' . $kognetiks_ai_summaries_ai_platform_choice . ' account for additional information.';
 
@@ -186,7 +208,7 @@ function kognetiks_ai_summaries_test_api_status() {
 
             // Check for API-specific errors
             // if $updated_status start  with "Error" then it is an error
-            if (strpos($updated_status, 'An error occurred.') === 0) {
+            if (kognetiks_ai_summaries_api_status_is_error($updated_status)) {
 
                 $updated_status = 'Error: Unexpected response format from the ' . $kognetiks_ai_summaries_ai_platform_choice . ' API. Please check Settings for a valid API key or your ' . $kognetiks_ai_summaries_ai_platform_choice . ' account for additional information.';
 
@@ -228,7 +250,7 @@ function kognetiks_ai_summaries_test_api_status() {
 
             // Check for API-specific errors
             // Check if response is "ERROR" or starts with "Error:"
-            if ($updated_status === 'ERROR' || strpos($updated_status, 'Error:') === 0 || strpos($updated_status, 'An error occurred.') === 0) {
+            if (kognetiks_ai_summaries_api_status_is_error($updated_status)) {
 
                 $updated_status = 'Error: Unexpected response format from the ' . $kognetiks_ai_summaries_ai_platform_choice . ' API. Please check Settings for a valid API key or your ' . $kognetiks_ai_summaries_ai_platform_choice . ' account for additional information.';
 
