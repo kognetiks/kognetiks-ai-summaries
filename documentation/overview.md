@@ -52,6 +52,10 @@ This plugin relies on external AI services for generating summaries of your page
 
 ---
 
+## What's new in Version 1.0.8
+
+* **TBD**: TBD
+
 ## What's new in Version 1.0.7
 
 * **Bug Fixes**: Resolved minor issues and bugs identified after release of version 1.0.6.

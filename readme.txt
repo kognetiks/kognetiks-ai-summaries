@@ -5,7 +5,7 @@ Donate link: https://kognetiks.com/wordpress-plugins/donate/
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -140,6 +140,10 @@ WordPress, OpenAI, ChatGPT, NVIDIA, NIM, Anthropic, Claude, DeepSeek, Mistral, A
 
 == Changelog ==
 
+= 1.0.8 - Release TBD =
+
+* **TBD**: TBD
+
 = 1.0.7 - Release 2026-12-11 =
 
 * **Bug Fixes**: Resolved minor issues and bugs identified after release of version 1.0.6.
@@ -187,6 +191,10 @@ WordPress, OpenAI, ChatGPT, NVIDIA, NIM, Anthropic, Claude, DeepSeek, Mistral, A
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.8 =
+
+* **TBD**: TBD
 
 = 1.0.7 =
 

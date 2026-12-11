@@ -1,5 +1,9 @@
 # Past Updates
 
+## What's new in Version 1.0.8 - Released TBD
+
+* **TBD**: TBD
+
 ## What's new in Version 1.0.7 - Released 2026-12-11
 
 * **Bug Fixes**: Resolved minor issues and bugs identified after release of version 1.0.6.
