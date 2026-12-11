@@ -90,7 +90,7 @@ function kognetiks_ai_summaries_mistral_api_call($api_key, $message) {
     if (is_wp_error($response)) {
     
         // DIAG - Diagnostics
-        prod_trace('ERROR', 'Error: ' . $response->get_error_message());
+        kognetiks_ai_summaries_prod_trace('ERROR', 'Error: ' . $response->get_error_message());
         return 'An API error occurred.';
     
     }
@@ -109,7 +109,7 @@ function kognetiks_ai_summaries_mistral_api_call($api_key, $message) {
         $error_message = $response_body->error->message ?? 'No additional information.';
     
         // DIAG - Diagnostics
-        prod_trace('ERROR', 'Error: Type: ' . $error_type . ' Message: ' . $error_message);
+        kognetiks_ai_summaries_prod_trace('ERROR', 'Error: Type: ' . $error_type . ' Message: ' . $error_message);
         return isset($errorResponses['api_error']) ? $errorResponses['api_error'] : 'An error occurred.';
     
     }
