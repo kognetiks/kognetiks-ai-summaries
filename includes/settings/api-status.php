@@ -92,7 +92,7 @@ function kognetiks_ai_summaries_test_api_status() {
             $api_key = kognetiks_ai_summaries_decrypt_api_key($api_key);
 
             // Model and message for testing
-            $model = esc_attr(get_option('kognetiks_ai_summaries_nvidia_model_choice', 'nvidia/llama-3.1-nemotron-51b-instruct'));
+            $model = esc_attr(get_option('kognetiks_ai_summaries_nvidia_model_choice', 'nvidia/nemotron-3.5-lightning-30b-a3b'));
 
             // Call the API to test the connection
             $updated_status = kognetiks_ai_summaries_nvidia_api_call($api_key, $test_message);

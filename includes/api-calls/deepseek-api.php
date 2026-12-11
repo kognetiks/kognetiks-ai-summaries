@@ -38,7 +38,7 @@ function kognetiks_ai_summaries_deepseek_api_call($api_key, $message) {
     $model = esc_attr(get_option('kognetiks_ai_summaries_deepseek_model_choice', 'deepseek-chat'));
  
     // Max tokens
-    $max_tokens = intval(esc_attr(get_option('kognetiks_ai_summaries_deepseek_max_tokens_setting', '1024')));
+    $max_tokens = intval(esc_attr(get_option('kognetiks_ai_summaries_deepseek_max_tokens', '2000')));
 
     // Conversation Context - Ver 1.6.1
     $context = sanitize_text_field(esc_attr(get_option('kognetiks_ai_summaries_deepseek_conversation_context', 'You are a versatile, friendly, and helpful assistant designed to support me in a variety of tasks that responds in Markdown.')));

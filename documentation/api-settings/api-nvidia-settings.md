@@ -12,7 +12,7 @@ The **Kognetiks AI Summaries** plugin requires proper configuration to function 
    
 2. **NVIDIA Model Choice**:
    - **Description**: This setting allows you to choose the default NVIDIA model to generate page, post and other content summaries.
-   - **Options**: Depending on the available models, you can select from various options such as `nvidia/llama-3.1-nemotron-51b-instruct` and others.
+   - **Options**: Depending on the available models, you can select from various options such as `nvidia/nemotron-3.5-lightning-30b-a3b` and others.
    - **How to Set**: Select the desired model from the dropdown list.
 
 ## Steps to Configure

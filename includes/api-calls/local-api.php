@@ -45,7 +45,7 @@ function kognetiks_ai_summaries_local_api_call($api_key, $message) {
     if ( ! is_string( $model ) || '' === $model ) {
         $model = 'llama3.2-3b-instruct';
     }
-    $max_tokens = (int) get_option( 'kognetiks_ai_summaries_local_max_tokens', 1000 );
+    $max_tokens = (int) get_option( 'kognetiks_ai_summaries_local_max_tokens', '2000' );
     if ( $max_tokens < 1 ) {
         $max_tokens = 1000;
     }

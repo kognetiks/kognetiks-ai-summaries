@@ -586,7 +586,7 @@ function kognetiks_ai_summaries_generate_ai_summary( $pid, $force_generation = f
 
         case 'NVIDIA':
 
-            $model = esc_attr(get_option('kognetiks_ai_summaries_nvidia_model_choice', 'nvidia/llama-3.1-nemotron-51b-instruct'));
+            $model = esc_attr(get_option('kognetiks_ai_summaries_nvidia_model_choice', 'nvidia/nemotron-3.5-lightning-30b-a3b'));
             break;
 
         case 'Anthropic':

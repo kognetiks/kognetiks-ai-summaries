@@ -146,14 +146,14 @@ function kognetiks_ai_summaries_google_gemini_max_tokens_callback($args) {
     // DIAG - Diagnostics
     // kognetiks_ai_summaries_back_trace( 'NOTICE', 'kognetiks_ai_summaries_google_gemini_max_tokens_callback');
 
-    // Get the saved kognetiks_ai_summaries_google_gemini_max_tokens_setting or default to 500
-    $max_tokens = esc_attr(get_option('kognetiks_ai_summaries_google_gemini_max_tokens', '500'));
+    // Get the saved kognetiks_ai_summaries_google_gemini_max_tokens_setting or default to 2000
+    $max_tokens = esc_attr(get_option('kognetiks_ai_summaries_google_gemini_max_tokens', '2000'));
 
-    // Allow for a range of tokens between 100 and 4000 in 100-step increments
+    // Allow for a range of tokens between 100 and 20000 in 100-step increments
     ?>
     <select id="kognetiks_ai_summaries_google_gemini_max_tokens" name="kognetiks_ai_summaries_google_gemini_max_tokens">
         <?php
-        for ($i=100; $i<=4000; $i+=100) {
+        for ($i=100; $i<=20000; $i+=100) {
             echo '<option value="' . esc_attr($i) . '" ' . selected($max_tokens, (string)$i, false) . '>' . esc_html($i) . '</option>';
         }
         ?>

@@ -35,7 +35,7 @@ function kognetiks_ai_summaries_openai_api_call($api_key, $message) {
     $model = esc_attr(get_option('kognetiks_ai_summaries_openai_model_choice', 'chatgpt-4o-latest'));
  
     // Saved length. GPT-5, GPT-6, and o-series send it as max_completion_tokens.
-    $max_tokens = intval(esc_attr(get_option('kognetiks_ai_summaries_openai_max_tokens', '500')));
+    $max_tokens = intval(esc_attr(get_option('kognetiks_ai_summaries_openai_max_tokens', '2000')));
 
     // Conversation Context - Ver 1.6.1
     $context = esc_attr(get_option('kognetiks_ai_summaries_openai_conversation_context', 'You are a versatile, friendly, and helpful assistant designed to support me in a variety of tasks that responds in Markdown.'));
